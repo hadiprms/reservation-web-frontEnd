@@ -1,5 +1,5 @@
 import React from 'react';
-import Hotel from '../components/pages/hotelPage';
+import Hotel from '../components/hotel/hotelsPage';
 
 const HotelRouter = () => {
 
