@@ -1,7 +1,7 @@
 import React from 'react';
 import Hotels from '../components/hotel/hotelsPage';
 
-const HotelRouter = () => {
+const HotelsRouter = () => {
 
     return (
         <div>
@@ -10,4 +10,4 @@ const HotelRouter = () => {
     );
 };
 
-export default HotelRouter;
+export default HotelsRouter;
