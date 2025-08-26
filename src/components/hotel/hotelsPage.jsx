@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import GetDataQuery from "../../common/getDataQuery";
 
-const Hotel = () => {
+const Hotels = () => {
     useEffect(() => {
         const fetchHotel = async () => {
             try {
@@ -16,4 +16,4 @@ const Hotel = () => {
     }, []);
 };
 
-export default Hotel;
+export default Hotels;

@@ -1,11 +1,11 @@
 import React from 'react';
-import Hotel from '../components/hotel/hotelsPage';
+import Hotels from '../components/hotel/hotelsPage';
 
 const HotelRouter = () => {
 
     return (
         <div>
-            <Hotel />
+            <Hotels />
         </div>  
     );
 };
