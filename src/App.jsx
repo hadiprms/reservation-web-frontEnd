@@ -1,5 +1,5 @@
 import './App.css'
-import RoleRequests from './components/admin/roleRequestsPage';
+import RoleRequestsRouter from './components/admin/roleRequestsPage';
 import HotelsRouter from './routers/hotelsRoute'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 
@@ -10,7 +10,7 @@ function App() {
           <Router>
               <Routes>
                   <Route path="/hotels" element={<HotelsRouter />} />
-                  <Route path="/admin/role-requests" element={<RoleRequests />} />
+                  <Route path="/admin/role-requests" element={<RoleRequestsRouter />} />
               </Routes>
           </Router>
     </>

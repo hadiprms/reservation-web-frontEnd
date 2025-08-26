@@ -1,6 +1,6 @@
 import RoleRequests from '../components/admin/roleRequestsPage';
 
-const HotelRouter = () => {
+const RoleRequestsRouter = () => {
 
     return (
         <div>
@@ -9,4 +9,4 @@ const HotelRouter = () => {
     );
 };
 
-export default HotelRouter;
+export default RoleRequestsRouter;
