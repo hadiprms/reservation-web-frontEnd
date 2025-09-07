@@ -1,22 +1,27 @@
 import { Link } from "react-router-dom";
-import Contact from "./headerParts/contact";
-
+import Button from "../../../generics/button";
+import "../../../styles/header.css"
 
 const Header = () => {
-
     return (
-        <div>
-            <Link to={'/'}>
-            ReserveRadar</Link>
-            <Link to={'/contact'}>
-                <button>contact</button>
-            </Link>
-            <Link to={'/login'}>
-                <button>Login</button>
-            </Link>
-            <Link to={'/signup'}>
-                <button>Sign up</button>
-            </Link>
+        <div className="header">
+
+            <div className="webLogo">
+                <Link to={'/'}>ReserveRadar</Link>
+            </div>
+
+            <div>
+                <Link to={'/contact'}>
+                    <Button text="Contact us" className="header-buttons"/>
+                </Link>
+                <Link to={'/login'}>
+                    <Button text="Login" className="header-buttons"/>
+                </Link>
+                <Link to={'/signup'}>
+                    <Button text="Sign up" className="header-buttons"/>
+                </Link>
+            </div>
+            
         </div>  
     );
 };

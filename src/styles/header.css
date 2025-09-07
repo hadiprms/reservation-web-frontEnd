@@ -1,0 +1,15 @@
+.header{
+    display: flex;
+    padding-top: 10px;
+}
+
+.webLogo{
+    width: 70%;
+    margin: auto 30px;
+    font-size: 32px;
+    color: #177fa4;
+}
+
+.header-buttons{
+    margin-right: 20px;
+}
