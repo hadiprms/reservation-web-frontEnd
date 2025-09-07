@@ -1,0 +1,14 @@
+.custom-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: #177fa4;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  opacity: 0.9;
+}
