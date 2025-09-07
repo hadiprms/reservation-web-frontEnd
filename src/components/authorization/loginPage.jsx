@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PostDataQuery from "../../common/postDataQuery";
+import Input from "../../generics/input";
+import Button from "../../generics/button";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -37,21 +39,23 @@ const Login = () => {
 
     return (
         <form onSubmit={handleLogin}>
-            <input
+            <Input
                 type="email"
                 placeholder="Email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
             />
-            <input
+            <Input
                 type="password"
                 placeholder="Password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
             />
-            <button type="submit">Login</button>
+            <Button text="Login" type="submit"
+                style={{width: "100%", maxWidth: "400px", display: "flex", margin: "auto", justifyContent: "center", alignItems: "center"}}
+            />
             {error && <div style={{color: "red"}}>{error}</div>}
         </form>
     );

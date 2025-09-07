@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PostDataQuery from "../../common/postDataQuery";
+import Input from "../../generics/input";
+import Button from "../../generics/button";
 
 const Signup = () => {
     const [email, setEmail] = useState("");
@@ -41,35 +43,37 @@ const Signup = () => {
 
     return (
         <form onSubmit={handleSignup}>
-            <input
+            <Input
                 type="text"
                 placeholder="First Name"
                 value={firstName}
                 onChange={e => setFirstName(e.target.value)}
                 required
             />
-            <input
+            <Input
                 type="text"
                 placeholder="Last Name"
                 value={lastName}
                 onChange={e => setLastName(e.target.value)}
                 required
             />
-            <input
+            <Input
                 type="email"
                 placeholder="Email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
             />
-            <input
+            <Input
                 type="password"
                 placeholder="Password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
             />
-            <label>
+            <label
+                style={{width: "100%", maxWidth: "400px", display: "flex", margin: "10px auto", justifyContent: "center", alignItems: "center"}}
+            >
                 I want to be a Marketer in site:
                 <input
                     type="checkbox"
@@ -83,7 +87,9 @@ const Signup = () => {
                     }}
                 />
             </label>
-            <button type="submit">Sign Up</button>
+            <Button text="Sign up" type="submit"
+                style={{width: "100%", maxWidth: "400px", display: "flex", margin: "auto", justifyContent: "center", alignItems: "center"}}
+            />
             {error && <div style={{color: "red"}}>{error}</div>}
             {success && <div style={{color: "green"}}>{success}</div>}
         </form>
