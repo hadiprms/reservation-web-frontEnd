@@ -7,6 +7,8 @@
   background-color: #177fa4;
   color: #fff;
   transition: all 0.3s ease;
+  justify-content: "center";
+  align-items: "center";
 }
 
 .custom-btn:hover {
