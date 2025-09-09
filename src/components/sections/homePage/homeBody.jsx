@@ -25,7 +25,7 @@ const HomeBody = () => {
         </div>
       </div>
 
-      <div style={{  padding: "5%"}}>
+      <div style={{  padding: "5% 0 0 5%"}}>
         <h1>
           Your Next Adventure Starts Here — Pick a Hotel or Tour to Begin
         </h1>
