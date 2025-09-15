@@ -1,4 +1,4 @@
-import './App.css'
+
 import RoleRequestsRouter from './components/admin/roleRequestsPage';
 import HotelsRouter from './routers/hotelsRoute'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
