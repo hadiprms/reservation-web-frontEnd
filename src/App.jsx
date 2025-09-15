@@ -6,6 +6,7 @@ import LoginRouter from './routers/loginRoute';
 import SignupRouter from './routers/signupRoute';
 import MainPageRouter from './routers/mainPageRouter';
 import ContactRouter from './routers/contactRouter';
+import ToursRouter from './routers/toursRoute';
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
     <>
           <Router>
               <Routes>
+                  <Route path="/tours" element={<ToursRouter />} />
                   <Route path="/hotels" element={<HotelsRouter />} />
                   <Route path="/admin/role-requests" element={<RoleRequestsRouter />} />
                   <Route path="/login" element={<LoginRouter />} />
