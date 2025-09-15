@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Button from "../../../generics/button";
 import "../../../styles/homeBody.css";
 
@@ -32,13 +33,17 @@ const HomeBody = () => {
       </div>
       <div className="homeBody">
         <div className="image-wrapper">
+          <Link to={'/tours'}>
           <img src="/depositphotos_35708235-stock-photo-travel-and-trip.jpg" alt="" />
           <div className="overlay-text">Explore Tours</div>
+          </Link>
         </div>
-
+          
         <div className="image-wrapper">
-          <img src="/hotel-reservation-services.jpg" alt="" />
-          <div className="overlay-text">Discover Hotels</div>
+          <Link to={'/hotels'}>
+            <img src="/hotel-reservation-services.jpg" alt="" />
+            <div className="overlay-text">Discover Hotels</div>
+          </Link>
         </div>
       </div>
     </>
