@@ -11,6 +11,7 @@ const Hotels = () => {
     minPrice: 0,
     maxPrice: 100,
     city: "",
+    maxScore: 5,
   });
 
   // Sorting state: null initially (no sorting)
@@ -21,6 +22,7 @@ const Hotels = () => {
     { label: "Min Price", name: "minPrice", type: "range", min: 0, max: 100 },
     { label: "Max Price", name: "maxPrice", type: "range", min: 0, max: 100 },
     { label: "City", name: "city", type: "text" },
+    { label: "Max Score", name: "maxScore", type: "range", min: 0, max: 5 }
   ];
 
   const sortFields = [
@@ -50,8 +52,9 @@ const Hotels = () => {
     const matchesCity = (hotel.adress || "")
       .toLowerCase()
       .includes(filters.city.toLowerCase());
+    const matchesMaxScore = hotel.pointOfUsers <= filters.maxScore;
 
-    return matchesName && matchesMinPrice && matchesMaxPrice && matchesCity;
+    return matchesName && matchesMinPrice && matchesMaxPrice && matchesCity && matchesMaxScore;
   });
 
   const sortedHotels = sortOption
