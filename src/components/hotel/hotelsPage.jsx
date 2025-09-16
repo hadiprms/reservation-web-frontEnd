@@ -63,9 +63,9 @@ const Hotels = () => {
                   alt={hotel.hotelName}
                 />
                 <h2>{hotel.hotelName}</h2>
-                <p>
-                  💰 {hotel.price} USD | ⭐ {hotel.pointOfUsers} | 📍 {hotel.adress}
-                </p>
+                <p>address: {hotel.adress}</p>
+                <p>price: {hotel.price}$</p>
+                <p>score: {hotel.pointOfUsers}</p>
               </li>
             ))}
           </ul>
