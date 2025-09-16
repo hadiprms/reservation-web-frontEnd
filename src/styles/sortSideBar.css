@@ -24,7 +24,7 @@
 
 .sorting-item {
   cursor: pointer;
-  padding: 10px 8px;
+  padding: 10px 35px;
   display: flex;
   justify-content: space-between;
   align-items: center;
