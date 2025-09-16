@@ -69,13 +69,26 @@ const Tours = () => {
                   src={tour.image || 'https://picsum.photos/600/400?random'}
                   alt={tour.companyName}
                 />
-                <h2>{tour.companyName}</h2>
-                <p>
-                  {tour.origin} To {tour.destination}
-                </p>
+                <h2>
+                  {tour.origin}{" "}
+                  <span style={{ color: "#555" }}>To</span>{" "}
+                  {tour.destination}
+                </h2>
+                <p>Company: {tour.companyName}</p>
                 <p>Capacity left: {tour.capacity}</p>
                 <p>Price: {tour.price}</p>
-                <p>Duration: {calculateDuration(tour.timeToGo, tour.timeToBack)}</p>
+                <p
+                  title={`Duration: ${calculateDuration(tour.timeToGo, tour.timeToBack)}`}
+                  style={{
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    display: "block",
+                    maxWidth: "200px", // adjust this width as you like
+                  }}
+                >
+                  Duration: {calculateDuration(tour.timeToGo, tour.timeToBack)}
+                </p>
               </li>
             ))}
           </ul>
