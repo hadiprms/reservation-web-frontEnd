@@ -1,0 +1,52 @@
+.sortingSidebar {
+  width: 250px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sorting-title {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 6px;
+}
+
+.sorting-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sorting-item {
+  cursor: pointer;
+  padding: 10px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #444;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sorting-item:hover {
+  background-color: #f0f8ff;
+  color: #177fa4;
+}
+
+.sorting-item.active {
+  font-weight: bold;
+  background-color: #e6f7ff;
+  color: #177fa4;
+  border: 1px solid #177fa4;
+}
+
+.direction-arrow {
+  margin-left: 6px;
+  font-size: 0.9em;
+}
