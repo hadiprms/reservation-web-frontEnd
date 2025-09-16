@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import GetDataQuery from "../../common/getDataQuery";
 import "../../styles/hotelsPage.css";
 import FilterSidebar from "../filterSideBar/filterSideBar";
+import SortingSidebar from "../sortSideBar/sortSideBar";
 
 const Hotels = () => {
   const [hotels, setHotels] = useState([]);
@@ -9,14 +10,23 @@ const Hotels = () => {
     name: "",
     minPrice: 0,
     maxPrice: 100,
-    city: ""
+    city: "",
   });
+
+  // Sorting state: null initially (no sorting)
+  const [sortOption, setSortOption] = useState(null);
 
   const fields = [
     { label: "Hotel Name", name: "name", type: "text" },
     { label: "Min Price", name: "minPrice", type: "range", min: 0, max: 100 },
     { label: "Max Price", name: "maxPrice", type: "range", min: 0, max: 100 },
-    { label: "City", name: "city", type: "text" }
+    { label: "City", name: "city", type: "text" },
+  ];
+
+  const sortFields = [
+    { label: "Name", name: "hotelName" },
+    { label: "Price", name: "price" },
+    { label: "Score", name: "pointOfUsers" },
   ];
 
   useEffect(() => {
@@ -28,18 +38,15 @@ const Hotels = () => {
         console.error(err);
       }
     };
-
     fetchHotel();
   }, []);
 
-  const filteredHotels = hotels.filter((hotel) => {
+  const filteredHotels = hotels.filter(hotel => {
     const matchesName = (hotel.hotelName || "")
       .toLowerCase()
       .includes(filters.name.toLowerCase());
-
     const matchesMinPrice = hotel.price >= filters.minPrice;
     const matchesMaxPrice = hotel.price <= filters.maxPrice;
-
     const matchesCity = (hotel.adress || "")
       .toLowerCase()
       .includes(filters.city.toLowerCase());
@@ -47,25 +54,57 @@ const Hotels = () => {
     return matchesName && matchesMinPrice && matchesMaxPrice && matchesCity;
   });
 
+  const sortedHotels = sortOption
+    ? [...filteredHotels].sort((a, b) => {
+        const { field, direction } = sortOption;
+        const dir = direction === "asc" ? 1 : -1;
+
+        const aValue = a[field];
+        const bValue = b[field];
+
+        if (typeof aValue === "string" && typeof bValue === "string") {
+          return aValue.localeCompare(bValue) * dir;
+        }
+        if (typeof aValue === "number" && typeof bValue === "number") {
+          return (aValue - bValue) * dir;
+        }
+        return 0;
+      })
+    : filteredHotels;
+
   return (
-    <div className="hotelsBody" style={{ display: 'flex', gap: '20px' }}>
-      <FilterSidebar filters={filters} setFilters={setFilters} fields={fields} />
+    <div className="hotelsBody" style={{ display: "flex", gap: "20px" }}>
+      {/* Sidebar Column */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: "250px" }}>
+        <SortingSidebar
+          sortOption={sortOption}
+          setSortOption={setSortOption}
+          sortFields={sortFields}
+        />
+        <FilterSidebar
+          filters={filters}
+          setFilters={setFilters}
+          fields={fields}
+        />
+      </div>
+
+      {/* Hotels List */}
       <div style={{ flex: 1 }}>
         <h1>Hotels</h1>
-        {filteredHotels.length === 0 ? (
+        {sortedHotels.length === 0 ? (
           <p>No hotels found</p>
         ) : (
           <ul>
-            {filteredHotels.map((hotel) => (
+            {sortedHotels.map(hotel => (
               <li key={hotel._id}>
                 <img
                   src={hotel.image || "https://picsum.photos/600/400?random"}
                   alt={hotel.hotelName}
                 />
                 <h2>{hotel.hotelName}</h2>
-                <p>address: {hotel.adress}</p>
-                <p>price: {hotel.price}$</p>
-                <p>score: {hotel.pointOfUsers}</p>
+                <p>Address: {hotel.adress}</p>
+                <p>Price: ${hotel.price}</p>
+                <p>Score: {hotel.pointOfUsers}</p>
               </li>
             ))}
           </ul>
