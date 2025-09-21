@@ -42,7 +42,7 @@ html, body {
 .homeDescription-text h1 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #222;
+  color: #177fa4;
   margin: 0;
 }
 
@@ -50,6 +50,18 @@ html, body {
   font-size: 1.1rem;
   line-height: 1.6;
   color: #555;
+  margin: 0;
+}
+
+.homeBody-headline {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.homeBody-headline h1 {
+  font-size: 2rem;
+  color: #222;
   margin: 0;
 }
 
@@ -105,16 +117,25 @@ html, body {
   text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 
-.homeBody-headline {
-  text-align: center;
-  padding: 20px;
-  margin-top: 40px;
+/* SCROLL ANIMATIONS */
+.scroll-fade, .scroll-zoom {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.homeBody-headline h1 {
-  font-size: 2rem;
-  color: #222;
-  margin: 0;
+.scroll-fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-zoom {
+  transform: scale(0.9);
+}
+
+.scroll-zoom.show {
+  opacity: 1;
+  transform: scale(1);
 }
 
 @media (max-width: 900px) {
@@ -131,5 +152,13 @@ html, body {
     flex-direction: column;
     gap: 20px;
     width: 90%;
+  }
+
+  .homeDescription-text h1 {
+    font-size: 2rem;
+  }
+
+  .homeBody-headline h1 {
+    font-size: 1.5rem;
   }
 }
