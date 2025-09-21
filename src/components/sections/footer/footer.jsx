@@ -8,18 +8,31 @@ const Footer = () => {
 <footer className="footer">
   <div className="footer-top">
     <div className="footer-logo">
-      <h2>YourTravelSite</h2>
+      <h2>ReserveRadar</h2>
       <p>Your Journey Starts Here</p>
     </div>
 
     <div className="footer-links">
       <h4>Quick Links</h4>
       <ul>
-        <li>Home</li>
-        <li>Hotels</li>
-        <li>Tours</li>
+        <Link to={'/'}>
+          <li>Home</li>
+        </Link>
+
+        <Link to={'/hotels'}>
+          <li>Hotels</li>
+        </Link>
+
+        <Link to={'/tours'}>
+          <li>Tours</li>
+        </Link>
+        
         <li>About Us</li>
-        <li>Contact</li>
+
+        <Link to={'/contact'}>
+          <li>Contact</li>
+        </Link>
+        
       </ul>
     </div>
 
