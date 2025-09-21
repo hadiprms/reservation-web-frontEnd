@@ -1,4 +1,4 @@
-
+import ScrollToTop from './scrollToTop';
 import RoleRequestsRouter from './components/admin/roleRequestsPage';
 import HotelsRouter from './routers/hotelsRoute'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -16,6 +16,7 @@ function App() {
   return (
     <>
           <Router>
+            <ScrollToTop/>
               <Routes>
                   <Route path="/tours" element={<ToursRouter />} />
                   <Route path="/hotels" element={<HotelsRouter />} />
