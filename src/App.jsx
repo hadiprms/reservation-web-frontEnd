@@ -9,6 +9,7 @@ import ContactRouter from './routers/contactRouter';
 import ToursRouter from './routers/toursRoute';
 import FAQPageRouter from './routers/faqRouter';
 import TermsRouter from './routers/termsRouter';
+import PrivacyPilicyRouter from './routers/privacyPolicyRouter';
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
                   <Route path="/contact" element={<ContactRouter />} />
                   <Route path="/faq" element={<FAQPageRouter />} />
                   <Route path="/terms" element={<TermsRouter />} />
+                  <Route path="/privacy-policy" element={<PrivacyPilicyRouter />} />
               </Routes>
           </Router>
     </>
