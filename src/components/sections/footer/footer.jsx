@@ -39,9 +39,13 @@ const Footer = () => {
     <div className="footer-support">
       <h4>Support</h4>
       <ul>
-        <li>FAQ</li>
-        <li>Help Center</li>
-        <li>Terms & Conditions</li>
+        <Link to={'/faq'}>
+          <li>FAQ</li>
+        </Link>
+        <Link to={'/terms'}>
+          <li>Terms & Conditions</li>
+        </Link>
+
         <li>Privacy Policy</li>
       </ul>
     </div>
@@ -64,7 +68,7 @@ const Footer = () => {
   </div>
 
   <div className="footer-bottom">
-    <p>© 2025 YourTravelSite. All rights reserved.</p>
+    <p>© 2025 ReserveRadar. All rights reserved.</p>
   </div>
 </footer>
 
