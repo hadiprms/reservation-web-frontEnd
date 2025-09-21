@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import "../../../styles/faq.css"
 
 const faqs = [
   {
@@ -37,31 +38,24 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-center mb-8 text-[#177fa4]">
-        Frequently Asked Questions
-      </h1>
-      <div className="space-y-4">
+    <div className="faq-container">
+      <h1 className="faq-title">Frequently Asked Questions</h1>
+      <div className="faq-list">
         {faqs.map((faq, index) => (
-          <div
-            key={index}
-            className="border border-gray-200 rounded-2xl shadow-sm overflow-hidden"
-          >
+          <div key={index} className="faq-item">
             <button
               onClick={() => toggleFAQ(index)}
-              className="w-full flex justify-between items-center px-6 py-4 text-left text-lg font-medium text-gray-800 hover:bg-gray-50"
+              className="faq-question"
             >
-              {faq.question}
+              <span>{faq.question}</span>
               {openIndex === index ? (
-                <ChevronUp className="w-5 h-5 text-[#177fa4]" />
+                <ChevronUp className="faq-icon" />
               ) : (
-                <ChevronDown className="w-5 h-5 text-[#177fa4]" />
+                <ChevronDown className="faq-icon" />
               )}
             </button>
             {openIndex === index && (
-              <div className="px-6 pb-4 text-gray-600 bg-gray-50">
-                {faq.answer}
-              </div>
+              <div className="faq-answer">{faq.answer}</div>
             )}
           </div>
         ))}
