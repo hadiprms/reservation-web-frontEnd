@@ -8,6 +8,7 @@ import MainPageRouter from './routers/mainPageRouter';
 import ContactRouter from './routers/contactRouter';
 import ToursRouter from './routers/toursRoute';
 import FAQPageRouter from './routers/faqRouter';
+import TermsRouter from './routers/termsRouter';
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
                   <Route path="/" element={<MainPageRouter />} />
                   <Route path="/contact" element={<ContactRouter />} />
                   <Route path="/faq" element={<FAQPageRouter />} />
+                  <Route path="/terms" element={<TermsRouter />} />
               </Routes>
           </Router>
     </>
