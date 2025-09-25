@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Button from "../../../generics/button";
 import "../../../styles/homeBody.css";
 import { useEffect } from "react";
+import HeroSlider from "./heroSlider";
 
 const HomeBody = () => {
   // Scroll animation hook
@@ -29,6 +30,7 @@ const HomeBody = () => {
 
   return (
     <>
+      <HeroSlider/>
       <div className="homeDescription scroll-fade">
         <div className="homeDescription-image">
           <img
