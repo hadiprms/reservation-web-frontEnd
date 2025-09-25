@@ -1,10 +1,14 @@
 import { Link } from "react-router-dom";
 import Button from "../../../generics/button";
+import Input from "../../../generics/input";
 import "../../../styles/homeBody.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import HeroSlider from "./heroSlider";
+import { Search } from "lucide-react";
 
 const HomeBody = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+
   // Scroll animation hook
   useEffect(() => {
     const elements = document.querySelectorAll(
@@ -28,9 +32,32 @@ const HomeBody = () => {
     return () => observer.disconnect();
   }, []);
 
+  const handleSearch = () => {
+    if (searchQuery.trim()) {
+      console.log("Searching for:", searchQuery);
+    }
+  };
+
   return (
     <>
-      <HeroSlider/>
+      {/* Search Field */}
+      <div className="search-bar">
+        <div className="search-wrapper">
+          <Input
+            placeholder="Search hotels, tours, or destinations..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <Button
+            onClick={handleSearch}
+            className="search-btn"
+            text={<Search size={20} />} //search icon instead of text
+          />
+        </div>
+      </div>
+
+      <HeroSlider />
+
       <div className="homeDescription scroll-fade">
         <div className="homeDescription-image">
           <img

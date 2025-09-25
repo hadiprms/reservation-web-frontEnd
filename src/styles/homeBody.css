@@ -5,6 +5,59 @@ html, body {
   font-family: Arial, sans-serif;
 }
 
+.search-bar {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-wrapper .custom-input {
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.search-wrapper .search-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  
+  /* reset default button styles */
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #177fa4;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.search-wrapper .search-btn:hover {
+  color: #0f5d78;
+}
+
 .homeDescription {
   display: flex;
   flex-wrap: wrap;
