@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import PostDataQuery from "../../common/postDataQuery";
 import Input from "../../generics/input";
 import Button from "../../generics/button";
+import { useAuth } from "../../common/authContext";
 
 const Signup = () => {
   const [email, setEmail] = useState("");
@@ -13,6 +14,7 @@ const Signup = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -25,9 +27,10 @@ const Signup = () => {
         lastName,
         roleRequest,
       });
+      console.log(result);
 
       if (result?.token) {
-        localStorage.setItem("token", result.token);
+        login(result.token); // Set auth context and localStorage
         setSuccess("Signup successful! Redirecting...");
         setError("");
         setTimeout(() => navigate("/"), 1500);

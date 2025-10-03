@@ -3,12 +3,15 @@ import { useNavigate } from "react-router-dom";
 import PostDataQuery from "../../common/postDataQuery";
 import Input from "../../generics/input";
 import Button from "../../generics/button";
+import { useAuth } from "../../common/authContext";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -20,9 +23,10 @@ const Login = () => {
       });
 
       if (result?.token) {
-        localStorage.setItem("token", result.token);
+        login(result.token); // Set auth context and localStorage
+        setSuccess("Login successful! Redirecting...");
         setError("");
-        navigate("/");
+        setTimeout(() => navigate("/"), 1500);
       } else {
         setError("Login failed. Invalid response.");
       }
@@ -73,10 +77,10 @@ const Login = () => {
           <Button
             text="Login"
             type="submit"
-
           />
         </form>
         {error && <div style={{ color: "red", marginTop: "15px" }}>{error}</div>}
+        {success && <div style={{ color: "green", marginTop: "15px" }}>{success}</div>}
         <p style={{ marginTop: "20px", fontSize: "14px", color: "#555" }}>
           Don't have an account? <a href="/signup" style={{ color: "#177fa4" }}>Sign Up</a>
         </p>
