@@ -1,8 +1,12 @@
+/* ===================== */
+/* HEADER BASE STYLING   */
+/* ===================== */
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
+  padding: 10px 0px;
 
   position: fixed;  /* stays visible at all times */
   top: 0;
@@ -19,6 +23,10 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* ===================== */
+/* LOGO STYLING          */
+/* ===================== */
+
 .webLogo a {
   font-size: 32px;
   font-weight: bold;
@@ -30,11 +38,117 @@
   color: white; /* logo primary color */
 }
 
-.header.scrolled .header-buttons {
-  background-color: white; /* logo primary color */
-  color: #177fa4;
-}
+/* ===================== */
+/* BUTTON STYLING */
+/* ===================== */
 
 .header-buttons {
   margin-right: 20px;
+}
+
+/* ===================== */
+/* RIGHT SECTION + AVATAR */
+/* ===================== */
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Profile picture container */
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+/* Profile image (circle) */
+.profile-picture {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #177fa4;
+  cursor: pointer;
+  object-fit: cover;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-picture:hover {
+  transform: scale(1.05);
+  border-color: #0e5a74;
+}
+
+/* ===================== */
+/* DROPDOWN MENU STYLING */
+/* ===================== */
+
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+  color: #177fa4;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background-color: #f0f8fa;
+}
+
+
+.logout-button {
+  background: none;
+  color: red !important;
+  padding: 10px 14px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: #ffecec;
+}
+
+
+/* ===================== */
+/* SCROLLED HEADER EFFECTS */
+/* ===================== */
+
+.header.scrolled .profile-picture {
+  border-color: white;
+}
+
+.header.scrolled .profile-dropdown {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.header.scrolled .profile-dropdown a,
+.header.scrolled .profile-dropdown button {
+  color: #177fa4;
 }
