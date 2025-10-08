@@ -109,10 +109,14 @@ const Tours = () => {
           <ul>
             {sortedTours.map((tour) => (
               <li key={tour._id}>
-                <img
-                  src={tour.image || "https://picsum.photos/600/400?random"}
-                  alt={tour.companyName}
-                />
+              <img
+                src={
+                  tour.images && tour.images.length > 0
+                    ? tour.images[0] // first image URL from backend
+                    : "https://picsum.photos/600/400?random" // fallback if no image
+                }
+                alt={tour.companyName}
+              />
                 <h2>
                   {tour.origin} <span style={{ color: "#555" }}>To</span> {tour.destination}
                 </h2>
