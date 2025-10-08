@@ -46,6 +46,11 @@
   margin-right: 20px;
 }
 
+.header.scrolled .header-buttons {
+  background-color: white; /* logo primary color */
+  color: #177fa4;
+}
+
 /* ===================== */
 /* RIGHT SECTION + AVATAR */
 /* ===================== */
