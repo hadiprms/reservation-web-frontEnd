@@ -97,7 +97,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* ✅ Confirmation Modal */}
+      {/* Confirmation Modal */}
       {showConfirm && (
         <div className="confirm-overlay">
           <div className="confirm-box">
