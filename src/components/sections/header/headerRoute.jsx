@@ -103,11 +103,11 @@ const Header = () => {
           <div className="confirm-box">
             <p>Are you sure you want to log out?</p>
             <div className="confirm-actions">
-              <Button text="Cancel" onClick={() => setShowConfirm(false)} className="logout-button" />
+              <Button text="Cancel" onClick={() => setShowConfirm(false)} className="conformation-logout-button" />
               <Button
                 text="Logout"
                 onClick={handleConfirmLogout}
-                className="logout-button"
+                className="conformation-logout-button"
               />
             </div>
           </div>
