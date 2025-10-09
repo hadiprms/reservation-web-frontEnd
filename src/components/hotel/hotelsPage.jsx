@@ -100,10 +100,14 @@ const Hotels = () => {
           <ul>
             {sortedHotels.map(hotel => (
               <li key={hotel._id}>
-                <img
-                  src={hotel.image || "https://picsum.photos/600/400?random"}
-                  alt={hotel.hotelName}
-                />
+              <img
+                src={
+                  hotel.images && hotel.images.length > 0
+                    ? hotel.images[0] // first image URL from backend
+                    : "https://picsum.photos/600/400?random" // fallback if no image
+                }
+                alt={hotel.companyName}
+              />
                 <h2>{hotel.hotelName}</h2>
                 <p>Address: {hotel.adress}</p>
                 <p>Price: ${hotel.price}</p>
