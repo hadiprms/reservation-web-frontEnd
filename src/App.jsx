@@ -10,6 +10,7 @@ import ToursRouter from './routers/toursRoute';
 import FAQPageRouter from './routers/faqRouter';
 import TermsRouter from './routers/termsRouter';
 import PrivacyPilicyRouter from './routers/privacyPolicyRouter';
+import ProfileRouter from './routers/profileRouter';
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
           <Router>
             <ScrollToTop/>
               <Routes>
+                  <Route path="/profile" element={<ProfileRouter />} />
                   <Route path="/tours" element={<ToursRouter />} />
                   <Route path="/hotels" element={<HotelsRouter />} />
                   <Route path="/admin/role-requests" element={<RoleRequestsRouter />} />
