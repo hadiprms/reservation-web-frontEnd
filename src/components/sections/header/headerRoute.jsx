@@ -61,7 +61,7 @@ const Header = () => {
               {/* Profile Picture */}
               <img
                 src={
-                  user.profilePicture ||
+                  user.profilePic ||
                   "/instagram-default-profile-picture-11562973083brycehrmyv.png"
                 }
                 alt="Profile"
