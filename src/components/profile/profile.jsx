@@ -68,8 +68,10 @@ const Profile = () => {
               {tours.map((res, index) => (
                 <li key={index}>
                   <strong>{res.tourId?.title || "Tour"}</strong><br />
-                  From: {new Date(res.bookTime).toLocaleDateString()}<br />
-                  To: {new Date(res.exitTime).toLocaleDateString()}
+                  From: {new Date(res.tourId?.timeToGo).toLocaleDateString()}<br />
+                  To: {new Date(res.tourId?.timeToBack).toLocaleDateString()}<br />
+                  Reservation date: {new Date(res.reservationDate).toLocaleDateString()}<br />
+                  Amount paid: ${res.tourPrice}
                 </li>
               ))}
             </ul>
@@ -86,7 +88,9 @@ const Profile = () => {
                 <li key={index}>
                   <strong>{res.hotelId?.hotelName || "Hotel"}</strong><br />
                   From: {new Date(res.bookTime).toLocaleDateString()}<br />
-                  To: {new Date(res.exitTime).toLocaleDateString()}
+                  To: {new Date(res.exitTime).toLocaleDateString()}<br />
+                  Reservation date: {new Date(res.reservationDate).toLocaleDateString()}<br />
+                  Amount paid: ${(res.totalPrice)}
                 </li>
               ))}
             </ul>
