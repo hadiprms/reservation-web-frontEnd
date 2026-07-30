@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import GetDataQuery from "../../common/getDataQuery";
 import FilterSidebar from "../filterSideBar/filterSideBar";
 import SortingSidebar from "../sortSideBar/sortSideBar";
@@ -35,6 +36,7 @@ const Tours = () => {
       try {
         const result = await GetDataQuery.fetchGetLinks("tours");
         setTours(result);
+        console.log(JSON.stringify(result, null, 2));
       } catch (err) {
         console.error(err);
       }
@@ -109,6 +111,10 @@ const Tours = () => {
           <ul>
             {sortedTours.map((tour) => (
               <li key={tour._id}>
+                <Link
+                    to={`/tours/${tour._id}`}
+                    style={{ textDecoration: "none", color: "inherit" }}
+                  >
               <img
                 src={
                   tour.images && tour.images.length > 0
@@ -135,6 +141,7 @@ const Tours = () => {
                 >
                   Duration: {calculateDuration(tour.timeToGo, tour.timeToBack)}
                 </p>
+                </Link>
               </li>
             ))}
           </ul>
