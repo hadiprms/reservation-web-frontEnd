@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import GetDataQuery from "../../common/getDataQuery";
 import "../../styles/hotelsPage.css";
 import FilterSidebar from "../filterSideBar/filterSideBar";
@@ -100,18 +101,27 @@ const Hotels = () => {
           <ul>
             {sortedHotels.map(hotel => (
               <li key={hotel._id}>
-              <img
-                src={
-                  hotel.images && hotel.images.length > 0
-                    ? hotel.images[0] // first image URL from backend
-                    : "https://picsum.photos/600/400?random" // fallback if no image
-                }
-                alt={hotel.companyName}
-              />
-                <h2>{hotel.hotelName}</h2>
-                <p>Address: {hotel.adress}</p>
-                <p>Price: ${hotel.price}</p>
-                <p>Score: {hotel.pointOfUsers}</p>
+                <Link
+                    to={`/hotels/${hotel._id}`}
+                    style={{ textDecoration: "none", color: "inherit" }}
+                  >
+                  <img
+                  src={
+                    hotel.images && hotel.images.length > 0
+                      ? hotel.images[0]
+                      : "https://picsum.photos/600/400?random"
+                    }
+                    alt={hotel.hotelName}
+                  />
+
+                  <h2>{hotel.hotelName}</h2>
+
+                  <p>Address: {hotel.adress}</p>
+
+                  <p>Price: ${hotel.price}</p>
+
+                  <p>Score: {hotel.pointOfUsers}</p>
+                </Link>
               </li>
             ))}
           </ul>
