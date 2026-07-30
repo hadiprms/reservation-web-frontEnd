@@ -11,6 +11,8 @@ import FAQPageRouter from './routers/faqRouter';
 import TermsRouter from './routers/termsRouter';
 import PrivacyPilicyRouter from './routers/privacyPolicyRouter';
 import ProfileRouter from './routers/profileRouter';
+import HotelDetailsRouter from "./routers/hotelDetailsRoute";
+import TourDetailsRouter from './routers/tourDetailsRouter';
 
 function App() {
 
@@ -30,6 +32,8 @@ function App() {
                   <Route path="/faq" element={<FAQPageRouter />} />
                   <Route path="/terms" element={<TermsRouter />} />
                   <Route path="/privacy-policy" element={<PrivacyPilicyRouter />} />
+                  <Route path="/hotels/:id" element={<HotelDetailsRouter />} />
+                  <Route path="/tours/:id" element={<TourDetailsRouter />} />
               </Routes>
           </Router>
     </>
